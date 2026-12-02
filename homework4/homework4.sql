@@ -7,10 +7,9 @@ select * from categories;
 -- Подсказка: среднее посчитайте подзапросом в WHERE (views > (SELECT AVG(views) FROM posts)),
 -- а само среднее можно округлить через ROUND.
 
-select title, round(avg(views), 1) as avg_views
+select title, views, (select round(avg(views), 1) from posts) as avg_views
 from posts
 where views > (select avg(views) from posts)
-group by title, views
 order by views desc;
 
 -- Задание 2
